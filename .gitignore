@@ -1,0 +1,22 @@
+# 大文件（见 README 第 9 节，走百度网盘分发）
+audio_wm_deploy.zip
+results/demo_*_carried.wav
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 写作中间产物
+report/_build/
+# 报告早期草稿，交付以 report/*.docx 为准
+report/项目报告.md
+# 内部推进文档，不对外
+docs/72小时执行计划.md
+验收汇报_9分钟讲稿与QA.md

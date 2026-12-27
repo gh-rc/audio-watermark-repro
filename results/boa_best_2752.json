@@ -1,0 +1,13 @@
+{
+ "params": {
+  "r0": 12,
+  "r1": 25,
+  "n2": 10,
+  "delta": 0.24860239997093098,
+  "frame_len": 1024,
+  "rho_min": 0.5,
+  "rho_max": 2.0,
+  "mode": "log"
+ },
+ "source": "run_boa.py"
+}
