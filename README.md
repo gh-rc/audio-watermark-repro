@@ -73,9 +73,9 @@ streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.enable
 
 ## 4. 复现结果（本机实测）
 
-见 `results/table1_capacity_transparency.csv`、`table2_robustness.csv`、`table3_complexity.csv`。
+见 
 
-- 无攻击：BER ≈ 0.2%，SNR 37–39 dB（论文 0.00% / 27 dB，透明性优于论文）
+- 无攻击：BER ≈ 0.2%，SNR 35–40 dB（论文 0.00% / 27 dB，透明性优于论文）
 - 重采样、低通、幅度缩放：BER ≈ 0.2%；MP3 128 kbps：BER 5.6%–6.2%
 - 噪声 30 dB、8 bit 重量化：BER 20%–31%（论文 0.00%，明显偏差）
 - 抖动 1/1000、TSM 1%、回声 50 ms：BER ≈ 50%（帧同步被破坏）
@@ -89,7 +89,7 @@ streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.enable
 ## 5. 演示路径（约 3 分钟）
 
 1. 打开 ① 嵌入水印，保持「使用内置示例音频」勾选（64 s 语音，无需上传），点「开始嵌入」
-   → 页面显示 SNR ≈ 39.6 dB、BER ≈ 0.18%，并给出波形/语谱图与可下载的 WAV
+   → 页面显示 SNR ≈ 39 dB、BER ≈ 0.2%，并给出波形/语谱图与可下载的 WAV
 2. 切到 ② 盲提取，选「使用①中嵌入的音频」，点「开始提取」→ 直接还原 JKY 水印图（不读原音频）
 3. 切到 ③ 攻击测试，点「运行攻击测试」→ 10 类攻击的 BER/NC/SSIM 表 + 提取图 + 柱状图 + 可下载 CSV
 4. 切到 ④ BOA 参数优化，点「开始优化」（约 30 s）→ 得到 r0=12, r1=25, N2=10, δ≈0.2486，
@@ -98,7 +98,10 @@ streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.enable
 5. ⑤ 算法说明：方法流程与公式对应关系
 
 前端默认参数（帧长 1024/512、δ=0.25、特征模式 log、BOA 的 M=10/MaxG=12/16 s 子集/种子 7）
-与报告表 1—表 4 的实验配置完全一致，现场跑出来的数字可以与报告逐项对上。
+与报告表 1—表 4 的实验配置完全一致，现场跑出来的数字与 `results/table1`—`table3` 一致。
+
+> **数值口径**：抖动调制在量化边界附近对浮点实现细节敏感，换 numpy/scipy 版本或换机器重跑，
+> SNR 可能出现 ±0.5 dB 级别的浮动，BER 结论（0.2% 量级）不变。表中数值为本项目定稿运行时的一次实测结果。
 
 ## 6. 前端功能（对应评分项）
 

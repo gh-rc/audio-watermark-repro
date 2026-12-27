@@ -8,17 +8,19 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
 import sys
 import time
 import numpy as np
 
-sys.path.insert(0, r"C:\Users\Admin\Doubao\chats\2026-12-19\new-chat")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from audio_wm import core, metrics, utils  # noqa: E402
 
 
 def main():
     fs = 44100
-    src = r"C:\Users\Admin\Doubao\chats\2026-12-19\new-chat\data\jfk.wav"
+    src = os.path.join(ROOT, "data", "jfk.wav")
     nbits = 43 * 64
     hop = 1024
     need = nbits * hop
@@ -55,8 +57,7 @@ def main():
     for r in bad[:5]:
         print(r)
 
-    out = r"C:\Users\Admin\Doubao\chats\2026-12-19\new-chat\results\tune_grid.json"
-    import os
+    out = os.path.join(ROOT, "results", "tune_grid.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False, indent=1)
