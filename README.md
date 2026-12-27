@@ -25,7 +25,7 @@ experiments/
 app.py               Streamlit 前端（嵌入 / 盲提取 / 攻击测试 / BOA 优化）
 data/                测试音频
 results/             实验输出（表、图、BOA 收敛曲线）
-docs/                72 小时执行计划、华为云部署手册
+docs/                华为云部署手册（含 deploy_evidence 运行截图）
 report/              项目报告
 ```
 
@@ -125,17 +125,22 @@ streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.enable
 
 本项目不包含训练权重，也不依赖任何外部网盘文件：
 
-- 演示音频 esults/demo_43bps_carried.wav、demo_86bps_carried.wav（各 5.4 MB）由 python experiments/reproduce.py 自动生成，约 5 分钟；
+- 演示音频 `results/demo_43bps_carried.wav`、`results/demo_86bps_carried.wav`（各 5.4 MB）由 `python experiments/reproduce.py` 自动生成，约 5 分钟；
 - 一键部署包（代码 + 数据 + 结果）可由仓库内容自行打包，非运行所必需。
 
-因此助教克隆仓库后即可完整复现，无需下载额外素材。
-## 10. 交付物索引
+因此克隆仓库后即可完整复现，无需下载额外素材。
 
-| 交付物 | 位置 | 说明 |
-|---|---|---|
-| 课程报告 | `report/自适应盲音频水印复现报告.docx` | 7 章 + 5 表 + 4 图 + 参考文献 + 附录 A + 个人贡献 |
-| 汇报演示 | 桌面 `语音识别\02_汇报PPT（已验收）\`（不进仓库） | 22 页，与报告同数据口径 |
-| 部署手册 | `docs/华为云部署.md` | ECS + systemd + Nginx |
-| 部署截图 | `docs/deploy_evidence\` | 云端实际运行界面，佐证部署项 |
-| 在线演示 | `http://120.46.73.206:8501` | 验收期临时实例，验收后已关闭 |
+## 10. 结果与图表索引
 
+| 文件 | 内容 |
+|---|---|
+| `results/table1_capacity_transparency.csv` | 透明性与容量（六种配置） |
+| `results/table2_robustness.csv` | 十类攻击的 BER / NC / SSIM |
+| `results/table3_complexity.csv` | 嵌入与提取耗时 |
+| `results/boa_convergence.json` | BOA 收敛过程与最优解 |
+| `results/boa_best_2752.json`、`boa_best_5504.json` | 两组最优参数 |
+| `results/ber_by_energy.json` | 帧能量四分位下的 BER |
+| `results/fig_*.png` | 波形、语谱、水印对比、BOA 收敛、能量-BER |
+| `results/watermark_43x64.png`、`watermark_86x64.png` | 水印原图 |
+| `report/自适应盲音频水印复现报告.docx` | 课程报告全文 |
+| `docs/华为云部署.md`、`docs/deploy_evidence/` | 云端部署步骤与运行截图 |
