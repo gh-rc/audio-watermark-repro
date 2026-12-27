@@ -112,7 +112,7 @@ streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.enable
 
 ## 7. 部署
 
-见 `docs/华为云部署.md`（ECS + systemd + Nginx，500 元代金券足额覆盖）。云端实际运行的界面截图存放在 `docs/deploy_evidence/`，用于佐证「部署到华为云并实现功能」一项。
+见 `docs/华为云部署.md`（ECS + systemd + Nginx，单机即可运行）。云端实际运行的界面截图存放在 `docs/deploy_evidence/`，用于佐证「部署到华为云并实现功能」一项。
 
 ## 8. 已知局限
 
